@@ -1495,10 +1495,12 @@ function renderPoderesExtras(){
   var tmax = transcendidos();
   html += '<div class="small mut" style="margin-bottom:8px">Poderes paranormais: <b style="color:' + (ag.poderesParanormais.length > tmax ? '#e63946' : '#fff') + '">' + ag.poderesParanormais.length + ' / ' + tmax + '</b> · cada poder de classe <b>Transcender</b> libera 1 poder paranormal' + (tmax ? '' : ' — escolha Transcender na lista de poderes de classe acima') + '</div>';;
   if(ag.poderesParanormais.length){
-    html += '<div style="margin-bottom:10px">' + ag.poderesParanormais.map(function(p, i){
+    html += '<div class="hb-list">' + ag.poderesParanormais.map(function(p, i){
       var cor = elementoCor(p.elemento);
-      return '<span class="tag chip-rem" style="border-color:' + cor + '66;color:' + cor + ';background:' + cor + '14">' + esc(p.nome) + ' <button type="button" data-del-para="' + i + '" aria-label="Remover">×</button></span>';
-    }).join(' ') + '</div>';
+      return '<div class="hb-item" style="border-left:3px solid ' + cor + '"><b>' + esc(p.nome) + '</b>' +
+        '<span class="tag" style="border-color:' + cor + '66;color:' + cor + ';background:' + cor + '14">' + esc((p.elemento || 'Paranormal').toUpperCase()) + '</span>' +
+        '<button type="button" class="btn ghost sm" data-del-para="' + i + '" style="margin-left:auto">Remover</button></div>';
+    }).join('') + '</div>';
   }
   var cheio = ag.poderesParanormais.length >= tmax;
   var filtrados = lista.filter(function(p){ return paranormalFiltro === 'TODOS' || (p.elemento || 'Sem elemento') === paranormalFiltro; });
@@ -1512,7 +1514,7 @@ function renderPoderesExtras(){
       (p.livro && p.livro !== 'Regras Básicas' ? '<span class="tag" style="border-color:#e0b34c55;color:#e0b34c">' + esc(p.livro) + '</span>' : '') + '</div>' +
       (p.prereq ? '<div class="fc-campos"><i>Pré-requisito:</i> ' + esc(p.prereq) + '</div>' : '') +
       '<p>' + esc(p.descricao) + '</p>' +
-      '<button type="button" class="btn sm" data-add-para="' + esc(p.nome) + '"' + ((on || cheio) ? ' disabled' : '') + '>' + (on ? 'Escolhido' : (cheio ? 'Sem Transcender' : 'Adicionar')) + '</button><div class="melh-fuel"></div></div>';
+      '<button type="button" class="btn sm' + (on ? ' ghost' : '') + '" data-' + (on ? 'del' : 'add') + '-para="' + (on ? esc(ag.poderesParanormais.findIndex(function(x){ return x.nome === p.nome; })) : esc(p.nome)) + '"' + ((!on && cheio) ? ' disabled' : '') + '>' + (on ? 'Remover' : (cheio ? 'Sem Transcender' : 'Adicionar')) + '</button><div class="melh-fuel"></div></div>';
   }).join('') : '<div class="small mut">Nenhum poder paranormal com esse filtro.</div>') + '</div>';
   el.innerHTML = html;
   el.onclick = function(e){
@@ -1539,9 +1541,10 @@ function renderPoderesGerais(){
   var livres = Math.max(0, poderSlots() - (ag.poderes.length + ((nexIdx() >= 9 && ag.versatilidade) ? 1 : 0)));
   var html = '<div class="small mut" style="margin-bottom:8px">Poderes gerais: <b style="color:' + (ag.poderesGerais.length > livres ? '#e63946' : '#fff') + '">' + ag.poderesGerais.length + ' / ' + livres + '</b> · usam os mesmos slots dos poderes de classe (' + poderesUsados() + '/' + poderSlots() + ')</div>';
   if(ag.poderesGerais.length){
-    html += '<div style="margin-bottom:10px">' + ag.poderesGerais.map(function(n, i){
-      return '<span class="tag chip-rem">' + esc(n) + ' <button type="button" data-del-geral="' + i + '" aria-label="Remover">×</button></span>';
-    }).join(' ') + '</div>';
+    html += '<div class="hb-list">' + ag.poderesGerais.map(function(n, i){
+      return '<div class="hb-item"><b>' + esc(n) + '</b><span class="mut small">poder geral</span>' +
+        '<button type="button" class="btn ghost sm" data-del-geral="' + i + '" style="margin-left:auto">Remover</button></div>';
+    }).join('') + '</div>';
   }
   html += '<div class="melh-cards">' + lista.map(function(p){
     var on = ag.poderesGerais.indexOf(p.nome) !== -1;
@@ -1550,7 +1553,7 @@ function renderPoderesGerais(){
       (p.livro && p.livro !== 'Regras Básicas' ? '<span class="tag" style="border-color:#e0b34c55;color:#e0b34c">' + esc(p.livro) + '</span>' : '') + '</div>' +
       (p.prereq ? '<div class="fc-campos"><i>Pré-requisito:</i> ' + esc(p.prereq) + '</div>' : '') +
       '<p>' + esc(p.descricao) + '</p>' +
-      '<button type="button" class="btn sm" data-add-geral="' + esc(p.nome) + '"' + ((on || cheioG) ? ' disabled' : '') + '>' + (on ? 'Escolhido' : (cheioG ? 'Sem slot livre' : 'Adicionar')) + '</button><div class="melh-fuel"></div></div>';
+      '<button type="button" class="btn sm' + (on ? ' ghost' : '') + '" data-' + (on ? 'del' : 'add') + '-geral="' + (on ? esc(ag.poderesGerais.indexOf(p.nome)) : esc(p.nome)) + '"' + ((!on && cheioG) ? ' disabled' : '') + '>' + (on ? 'Remover' : (cheioG ? 'Sem slot livre' : 'Adicionar')) + '</button><div class="melh-fuel"></div></div>';
   }).join('') + '</div>';
   el.innerHTML = html;
   el.onclick = function(e){
