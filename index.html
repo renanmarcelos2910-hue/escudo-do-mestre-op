@@ -1436,11 +1436,13 @@ function renderPoderes(){
   el.onclick = function(e){
     var del = e.target.closest('[data-del-poder]');
     if(del){
-      ag.poderes.splice(Number(del.dataset.delPoder), 1); salvar(); renderPoderes(); renderFicha(); return;
+      ag.poderes.splice(Number(del.dataset.delPoder), 1);
+      sanitizarPoderesExtras(); salvar(); renderPoderes(); renderPoderesExtras(); renderFicha(); return;
     }
     var delv = e.target.closest('[data-del-vers]');
     if(delv){
-      ag.versatilidade = ''; salvar(); renderPoderes(); renderFicha(); return;
+      ag.versatilidade = '';
+      sanitizarPoderesExtras(); salvar(); renderPoderes(); renderPoderesExtras(); renderFicha(); return;
     }
     var c = e.target.closest('[data-pw]');
     if(!c || c.disabled) return;
