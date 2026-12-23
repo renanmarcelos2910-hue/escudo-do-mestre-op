@@ -141,6 +141,16 @@ select.sel{
 .card:hover{transform:translateY(-2px); border-color:#3a3a4c; background:var(--panel2)}
 .card h4{font-family:Georgia,serif; font-size:16px; letter-spacing:.02em; margin-bottom:8px; padding-right:4px}
 .card p{color:var(--mut); font-size:12.8px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.rit-sigilo{position:absolute; right:10px; top:34px; width:58px; height:58px; opacity:.17; pointer-events:none; color:var(--c)}
+.dlg-sigilo{position:absolute; right:58px; top:12px; width:74px; height:74px; opacity:.6; pointer-events:none}
+.dlg-sigilo + h3{padding-right:112px}
+.sigilo-mini{display:inline-flex; width:15px; height:15px; vertical-align:-3px; margin-right:5px; flex:0 0 15px}
+.sig-svg{width:100%; height:100%; display:block; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.sig-svg .sig-fill{fill:currentColor; stroke:none; opacity:.24}
+.hero-sigilos{display:flex; gap:15px; flex-wrap:wrap; margin-top:20px}
+.hero-sigilos .sig-item{display:flex; flex-direction:column; align-items:center; gap:5px; width:52px; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--mut)}
+.hero-sigilos .sig-ico{width:38px; height:38px}
+.hero-sigilos .sig-item i{font-style:normal}
 .badges{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px}
 .bdg{
   font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
@@ -452,6 +462,7 @@ footer{max-width:1120px; margin:0 auto; padding:0 18px 40px; color:#6f6c80; font
         <button class="btn ghost" data-ir="criar">Montar agente</button>
         <button class="btn ghost" data-ir="ferramentas">Rolar dados</button>
       </div>
+      <div class="hero-sigilos" id="hero-sigilos" aria-label="Sigilos dos elementos"></div>
     </div>
     <div class="stats" id="stats"></div>
     <div class="painel" id="novidades" style="margin-top:14px"><h3 class="sub" style="margin-top:0">Conteúdo do site</h3><div class="grid3" style="margin-bottom:14px"><div class="stat"><b>109</b><span>Rituais</span><span class="small mut" style="display:block;margin-top:3px">Regras Básicas 82, Sobrevivendo ao Horror 16, Arquivos Secretos 2 4, Arquivos Secretos 1 3, Arquivos Secretos 3 1, Arquivos Secretos 4 1, Arquivos Secretos 6 1, Arquivos Secretos 7 1</span></div><div class="stat"><b>116</b><span>Poderes de classe</span><span class="small mut" style="display:block;margin-top:3px">Regras Básicas 50, Sobrevivendo ao Horror 31, Arquivos Secretos 4 9, Arquivos Secretos 6 9, Arquivos Secretos 2 7, Arquivos Secretos 3 4, Arquivos Secretos 1 4, Arquivos Secretos 9 2</span></div><div class="stat"><b>75</b><span>Poderes gerais</span><span class="small mut" style="display:block;margin-top:3px">Sobrevivendo ao Horror 36, Arquivos Secretos 2 15, Regras Básicas 9, Arquivos Secretos 3 9, Arquivos Secretos 6 3, Arquivos Secretos 4 3</span></div><div class="stat"><b>51</b><span>Poderes paranormais</span><span class="small mut" style="display:block;margin-top:3px">Regras Básicas 25, Sobrevivendo ao Horror 8, Arquivos Secretos 2 5, Arquivos Secretos 5 5, Arquivos Secretos 4 3, Arquivos Secretos 6 3, Arquivos Secretos 3 2</span></div><div class="stat"><b>37</b><span>Trilhas</span></div><div class="stat"><b>61</b><span>Origens</span><span class="small mut" style="display:block;margin-top:3px">Regras Básicas 26, Sobrevivendo ao Horror 21, Arquivos Secretos 6 3, Arquivos Secretos 9 2, Arquivos Secretos 1 2, Arquivos Secretos 4 2, Arquivos Secretos 5 2, Arquivos Secretos 7 2, Arquivos Secretos 11 1</span></div><div class="stat"><b>90</b><span>Armas</span><span class="small mut" style="display:block;margin-top:3px">Ordem Paranormal RPG 43, Regras Básicas 18, Sobrevivendo ao Horror 11, Arquivos Secretos 2 6, Arquivos Secretos 9 5, Arquivos Secretos 3 3, Arquivos Secretos 1 2, Arquivos Secretos 4 1, Arquivos Secretos 6 1</span></div><div class="stat"><b>154</b><span>Equipamentos</span><span class="small mut" style="display:block;margin-top:3px">Sobrevivendo ao Horror 65, Regras Básicas 59, Arquivos Secretos 5 6, Arquivos Secretos 3 5, Arquivos Secretos 1 4, Arquivos Secretos 7 4, Arquivos Secretos 9 4, Arquivos Secretos 4 3, Arquivos Secretos 6 2, Arquivos Secretos 2 2</span></div><div class="stat"><b>37</b><span>Maldições</span></div><div class="stat"><b>37</b><span>Modificações</span></div></div><h3 class="sub">Últimas atualizações</h3><div class="small mut" style="margin:8px 0 3px">22/12</div><ul class="small" style="margin:0 0 8px 18px; color:#c9c6d0; line-height:1.6"><li>Rituais dos Arquivos Secretos: Espelho, Passagem de Conhecimento (e Expandido), Mapa Sanguíneo, Capturar Momento, Labirinto Mental, Rajada Caótica, Proteção Sigilosa, Backup, Hesitação Forçada e Vampirismo.</li><li>Rituais de vários elementos (Sangue + Conhecimento) aparecem nos dois filtros e nos cartões.</li><li>Novos poderes dos Arquivos Secretos 2, 3 e 4: Predador de Sangue, Pressão Atmosférica, Zona dos Sussurros, Disparo da Morte, Engolir Sangue, Foco Gravitacional, Sobrepor Imprevisível, Traço de Inconsistência, Conhecimento de Direção Precognitiva, Instrumento Elétrico de Combate e poderes de Sacrifício do Hexatombe.</li><li>Poderes de classe e gerais dos AS2, AS3 e AS4 (Chuva de Balas, Combatente Esforçado, Treinamento Militarizado, Análise Conturbada, Profissão Perigo, Quase Novo, Predador Perfeito, Golpes de Arena, Marteladas, Assassinato Furtivo, Especialista em Matar, Liturgia de Fortalecimento Ritualístico, Revidar Violento, Corpo Fechado, Esquiva Tática, Palpite Confiante, Especialista em Correntes, Puxar pra Briga, Estágio Terminal, Kian Vai Nos Salvar, Tratamento de Emergência, Arte da Música Macabra, Sintonizações Mentais, Movimentação Tática, Instintos Táticos, Entrada Triunfal e Papinho Sedutor).</li><li>Itens, armas e proteções dos Arquivos Secretos 1, 2, 3, 4, 6, 7 e 9: Arpão do Pescador, Marreta Transtornada, Garra do Harpia, Dupla Obsessiva, Machado do Mutilador, Manoplas do Colosso, Punhal X, Sniper Fantasma, Faca Predadora, Lança-nitrogênio, Rifle DMR, Espingarda Serrada, Machado Tático, Pistola Taser, Escudo Balístico LED e Capacete Tático.</li><li>Itens paranormais e amaldiçoados (Agrupador Ritualístico, Amuleto Sinalizador, Rubra, Crânio Dominador, Gaiola do Corvo, Carranca Caçadora, Pé de Coelho, Sal Dourado, Terço Maculado, Bloody Mary Batizada, Camiseta Psikolera, Anel Invertido, Granadas, Catalisador Sofisticado e outros).</li><li>Poderes dos AS6 (Escudo Espiral Temporal, Grilhões de Lodo, Salto de Dados, Médico da Salvação, Grão-Mestre em Elemento, Barreira do Oculto e mais) e origens Cobaia Sobrevivente, Cientista Ex-Panacea e Segurança Ex-Panacea.</li><li>Itens dos AS5 e AS6 (Câmera Filmadora, Faixas da Vidência, Joias da Mente, Larva da Fúria, Skate Caótico, Tênis Lépidos) e o novo elemento Transmissão com seus 5 poderes paranormais.</li><li>Modificações e maldições para medicamentos do AS6 (Emulsificante e Potencializador Químico; Aceleração e Esforço Espiral).</li><li>Pré-requisitos dos poderes (atributos, NEX, perícias e graus, rituais, habilidades e elementos) agora são verificados: poderes sem requisitos ficam bloqueados e são removidos automaticamente.</li><li>Nova aba Criar Agente para montar e editar fichas; a aba Agentes agora reúne apenas as fichas salvas.</li></ul><div class="small mut" style="margin:8px 0 3px">24/12</div><ul class="small" style="margin:0 0 8px 18px; color:#c9c6d0; line-height:1.6"><li>Trilhas do AS: Incursor, Piloto de Drone, Granadeiro Blaster, Performático, Criptologista do Oculto, Maledictólogo e as duas Monstruoso do AS7.</li><li>Classe Sobrevivente com arquétipos Durão, Esperto e Esotérico.</li><li>Poderes paranormais por elemento, poderes gerais com limite de slots e poderes do AS1, AS3, AS4, AS6 e AS9.</li><li>Regra Jogando sem Sanidade (Pontos de Determinação) e custo de Sanidade do Transcender.</li><li>Baixar e carregar ficha por arquivo (.json).</li></ul><div class="small mut" style="margin:8px 0 3px">23/12</div><ul class="small" style="margin:0 0 8px 18px; color:#c9c6d0; line-height:1.6"><li>Trilhas, poderes e rituais do Sobrevivendo ao Horror.</li><li>Descrições em cartões para rituais, maldições e modificações.</li><li>Origens com descrição e poder, incluindo as 20 do Sobrevivendo ao Horror.</li><li>Setas de navegação entre abas, homebrew e ficha que atualiza sozinha.</li></ul><p class="small mut">Tudo é gerado do livro e dos suplementos; o site é um único arquivo offline.</p></div>
@@ -2326,7 +2337,7 @@ function renderRituais(){
     if(!on && tipo === 'trilha') cabe = ritCabem(ag.rituaisTrilha.concat([r.nome]), L.slotsTrilha);
     if(!on && tipo === 'grimorio') cabe = ritCabem(ag.rituaisGrimorio.concat([r.nome]), L.slotsGrimorio);
     var cheio = (arr.length >= lim || !cabe) && !on;
-    return '<div class="ficha-card"><div class="fc-top"><b>' + esc(r.nome) + '</b>' +
+    return '<div class="ficha-card"><div class="fc-top">' + sigiloHtml(e, 'sigilo-mini', cor) + '<b>' + esc(r.nome) + '</b>' +
       '<span class="tag" style="border-color:' + cor + '66;color:' + cor + ';background:' + cor + '14">' + esc(elemLabel(r)) + ' ' + circDe(r) + 'º</span>' +
       '<span class="mut small">' + esc(custoDe(circDe(r))) + (!cabe && !on ? ' · sem slot' : '') + '</span>' +
       '<button type="button" class="btn sm" data-add-rit="' + esc(r.nome) + '" style="margin-left:auto"' + ((on || cheio) ? ' disabled' : '') + '>' + (on ? 'Escolhido' : 'Adicionar') + '</button></div>' +
@@ -2825,6 +2836,28 @@ function initAgente(){
 }
 
 /* ---------- rituais ---------- */
+var ELEM_ORDEM = ['SANGUE','MORTE','CONHECIMENTO','ENERGIA','MEDO','TRANSMISSAO'];
+var SIGILOS = {
+  SANGUE:'<circle cx="50" cy="50" r="31"/><path d="M18 50H82M50 18V86M50 50L28 28M50 50L72 28M50 50L34 72"/><path d="M34 34C44 38 46 44 50 50C54 56 56 62 66 66" opacity=".65"/><circle cx="50" cy="50" r="5" class="sig-fill"/>',
+  MORTE:'<path d="M50 16C69 16 82 32 80 50C78 70 60 84 42 80C24 76 14 58 20 40C26 22 44 14 60 20C76 26 84 44 78 60C72 76 54 84 38 76C22 68 18 48 30 34C40 22 58 22 68 34C78 46 72 62 58 68C46 74 32 64 32 52C32 40 42 32 54 34"/><path d="M50 16V5M80 50H93M42 80L36 93M20 40L7 36M60 20L68 9M78 60L90 66M38 76L32 89M30 34L19 24M68 34L81 27"/><circle cx="50" cy="50" r="4" class="sig-fill"/>',
+  CONHECIMENTO:'<circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="31" stroke-dasharray="1 5"/><circle cx="50" cy="50" r="25" stroke-dasharray="5 3 1 3"/><path d="M50 19L78 69H22Z"/><circle cx="50" cy="50" r="8"/><path d="M50 30V78M36 60H64"/><circle cx="50" cy="50" r="2.5" class="sig-fill"/>',
+  ENERGIA:'<path d="M50 7L58 34L87 25L68 50L91 66L60 62L54 93L42 64L11 75L32 50L9 31L40 38Z"/><path d="M50 7V93M9 31L91 66M87 25L11 75M32 50L68 50"/><circle cx="50" cy="50" r="9"/><circle cx="50" cy="50" r="2.5" class="sig-fill"/>',
+  MEDO:'<path d="M30 35C45 15 70 22 68 38C66 55 42 50 40 34C38 18 64 12 78 30C92 48 76 68 56 64C36 60 30 38 44 26C58 14 82 28 80 50C78 72 52 86 32 72C12 58 18 32 38 22"/><path d="M50 50C38 58 60 68 66 56C72 44 54 36 44 46C34 56 50 70 62 62"/><circle cx="50" cy="50" r="3" class="sig-fill"/>',
+  TRANSMISSAO:'<circle cx="50" cy="50" r="36"/><path d="M50 32L68 50L50 68L32 50Z"/><circle cx="50" cy="50" r="3" class="sig-fill"/><path d="M30 40Q20 50 30 60M22 32Q6 50 22 68M70 40Q80 50 70 60M78 32Q94 50 78 68"/>',
+  OUTRO:'<circle cx="50" cy="50" r="36"/><path d="M50 18L57 41L81 43L62 57L69 80L50 66L31 80L38 57L19 43L43 41Z"/><circle cx="50" cy="50" r="3" class="sig-fill"/>'
+};
+function sigiloSvg(e){
+  return '<svg class="sig-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + (SIGILOS[e] || SIGILOS.OUTRO) + '</svg>';
+}
+function sigiloHtml(e, cls, cor){
+  return '<span class="' + (cls || 'sigilo-mini') + '" style="color:' + (cor || ELEM_COR[e] || '#c9c5d2') + '">' + sigiloSvg(e) + '</span>';
+}
+function renderHeroSigilos(){
+  var el = $('#hero-sigilos'); if(!el) return;
+  el.innerHTML = ELEM_ORDEM.map(function(e){
+    return '<span class="sig-item" style="color:' + (ELEM_COR[e] || '#c9c5d2') + '"><span class="sig-ico">' + sigiloSvg(e) + '</span><i>' + esc(ELEM_LABEL[e] || e) + '</i></span>';
+  }).join('');
+}
 var filtroElem = 'TODOS';
 function elemDe(r){ return r.elementos && r.elementos[0] ? r.elementos[0][0] : ''; }
 function circDe(r){ return r.elementos && r.elementos[0] ? r.elementos[0][1] : 0; }
@@ -2844,8 +2877,8 @@ function renderRitFiltros(){
   var cont = {};
   D.rituais.forEach(function(r){ elemsDe(r).forEach(function(x){ cont[x[0]] = (cont[x[0]] || 0) + 1; }); });
   var html = '<button class="chip' + (filtroElem === 'TODOS' ? ' on' : '') + '" data-elem="TODOS">Todos<span class="num">' + D.rituais.length + '</span></button>';
-  ['SANGUE','MORTE','CONHECIMENTO','ENERGIA','MEDO'].forEach(function(e){
-    html += '<button class="chip' + (filtroElem === e ? ' on' : '') + '" data-elem="' + e + '" style="' + (filtroElem === e ? '--c:' + ELEM_COR[e] + '; border-color:' + ELEM_COR[e] + '; background:' + ELEM_COR[e] + '26;' : '') + '">' + ELEM_LABEL[e] + '<span class="num">' + (cont[e] || 0) + '</span></button>';
+  ELEM_ORDEM.forEach(function(e){
+    html += '<button class="chip' + (filtroElem === e ? ' on' : '') + '" data-elem="' + e + '" style="' + (filtroElem === e ? '--c:' + ELEM_COR[e] + '; border-color:' + ELEM_COR[e] + '; background:' + ELEM_COR[e] + '26;' : '') + '">' + sigiloHtml(e, 'sigilo-mini', ELEM_COR[e]) + ELEM_LABEL[e] + '<span class="num">' + (cont[e] || 0) + '</span></button>';
   });
   $('#rit-filtros').innerHTML = html;
   $('#rit-filtros').onclick = function(e){
@@ -2877,6 +2910,7 @@ function renderRitLista(){
     var e = elemDe(r), c = circDe(r);
     var cor = ELEM_COR[e] || '#e63946';
     return '<div class="card" data-ritual="' + esc(r.nome) + '" style="--c:' + cor + '">' +
+      '<div class="rit-sigilo" style="color:' + cor + '">' + sigiloSvg(e) + '</div>' +
       '<div class="badges">' + elemBadges(r) + '<span class="bdg c">' + c + 'º círculo · ' + esc(custoDe(c)) + '</span></div>' +
       '<h4>' + esc(r.nome) + '</h4><p>' + esc(resumo(r.efeito)) + '</p></div>';
   }).join('');
@@ -2894,7 +2928,7 @@ function abrirRitual(nome){
   if(!r) return;
   var e = elemDe(r), c = circDe(r), cor = ELEM_COR[e] || '#e63946';
   $('#dlg-head').innerHTML = '<div class="badges">' + elemBadges(r) + '<span class="bdg c">' + c + 'º círculo · ' + esc(custoDe(c)) + '</span></div>' +
-    '<button class="dlg-close" aria-label="Fechar">×</button><h3>' + esc(r.nome) + '</h3>';
+    '<button class="dlg-close" aria-label="Fechar">×</button><div class="dlg-sigilo" style="color:' + cor + '">' + sigiloSvg(e) + '</div><h3>' + esc(r.nome) + '</h3>';
   var campos = '';
   Object.keys(CAMPOS_LABEL).forEach(function(k){
     if(r.campos && r.campos[k]) campos += '<div class="campo"><span>' + CAMPOS_LABEL[k] + '</span><b>' + esc(r.campos[k]) + '</b></div>';
@@ -3226,6 +3260,7 @@ document.addEventListener('click', function(e){
 
 /* ---------- inicialização ---------- */
 renderInicio();
+renderHeroSigilos();
 initAgente();
 renderRitFiltros();
 renderRitLista();
