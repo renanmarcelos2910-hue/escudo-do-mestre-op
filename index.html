@@ -2837,8 +2837,9 @@ function initAgente(){
 
 /* ---------- rituais ---------- */
 var ELEM_ORDEM = ['SANGUE','MORTE','CONHECIMENTO','ENERGIA','MEDO','TRANSMISSAO'];
+var ELEM_SIGILOS = ['MORTE','CONHECIMENTO','ENERGIA','MEDO','TRANSMISSAO'];
+function temSigilo(e){ return ELEM_SIGILOS.indexOf(e) !== -1; }
 var SIGILOS = {
-  SANGUE:'<circle cx="50" cy="50" r="31"/><path d="M18 50H82M50 18V86M50 50L28 28M50 50L72 28M50 50L34 72"/><path d="M34 34C44 38 46 44 50 50C54 56 56 62 66 66" opacity=".65"/><circle cx="50" cy="50" r="5" class="sig-fill"/>',
   MORTE:'<path d="M50 16C69 16 82 32 80 50C78 70 60 84 42 80C24 76 14 58 20 40C26 22 44 14 60 20C76 26 84 44 78 60C72 76 54 84 38 76C22 68 18 48 30 34C40 22 58 22 68 34C78 46 72 62 58 68C46 74 32 64 32 52C32 40 42 32 54 34"/><path d="M50 16V5M80 50H93M42 80L36 93M20 40L7 36M60 20L68 9M78 60L90 66M38 76L32 89M30 34L19 24M68 34L81 27"/><circle cx="50" cy="50" r="4" class="sig-fill"/>',
   CONHECIMENTO:'<circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="31" stroke-dasharray="1 5"/><circle cx="50" cy="50" r="25" stroke-dasharray="5 3 1 3"/><path d="M50 19L78 69H22Z"/><circle cx="50" cy="50" r="8"/><path d="M50 30V78M36 60H64"/><circle cx="50" cy="50" r="2.5" class="sig-fill"/>',
   ENERGIA:'<path d="M50 7L58 34L87 25L68 50L91 66L60 62L54 93L42 64L11 75L32 50L9 31L40 38Z"/><path d="M50 7V93M9 31L91 66M87 25L11 75M32 50L68 50"/><circle cx="50" cy="50" r="9"/><circle cx="50" cy="50" r="2.5" class="sig-fill"/>',
@@ -2850,11 +2851,12 @@ function sigiloSvg(e){
   return '<svg class="sig-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + (SIGILOS[e] || SIGILOS.OUTRO) + '</svg>';
 }
 function sigiloHtml(e, cls, cor){
+  if(!temSigilo(e)) return '';
   return '<span class="' + (cls || 'sigilo-mini') + '" style="color:' + (cor || ELEM_COR[e] || '#c9c5d2') + '">' + sigiloSvg(e) + '</span>';
 }
 function renderHeroSigilos(){
   var el = $('#hero-sigilos'); if(!el) return;
-  el.innerHTML = ELEM_ORDEM.map(function(e){
+  el.innerHTML = ELEM_SIGILOS.map(function(e){
     return '<span class="sig-item" style="color:' + (ELEM_COR[e] || '#c9c5d2') + '"><span class="sig-ico">' + sigiloSvg(e) + '</span><i>' + esc(ELEM_LABEL[e] || e) + '</i></span>';
   }).join('');
 }
@@ -2910,7 +2912,7 @@ function renderRitLista(){
     var e = elemDe(r), c = circDe(r);
     var cor = ELEM_COR[e] || '#e63946';
     return '<div class="card" data-ritual="' + esc(r.nome) + '" style="--c:' + cor + '">' +
-      '<div class="rit-sigilo" style="color:' + cor + '">' + sigiloSvg(e) + '</div>' +
+      (temSigilo(e) ? '<div class="rit-sigilo" style="color:' + cor + '">' + sigiloSvg(e) + '</div>' : '') +
       '<div class="badges">' + elemBadges(r) + '<span class="bdg c">' + c + 'º círculo · ' + esc(custoDe(c)) + '</span></div>' +
       '<h4>' + esc(r.nome) + '</h4><p>' + esc(resumo(r.efeito)) + '</p></div>';
   }).join('');
@@ -2928,7 +2930,7 @@ function abrirRitual(nome){
   if(!r) return;
   var e = elemDe(r), c = circDe(r), cor = ELEM_COR[e] || '#e63946';
   $('#dlg-head').innerHTML = '<div class="badges">' + elemBadges(r) + '<span class="bdg c">' + c + 'º círculo · ' + esc(custoDe(c)) + '</span></div>' +
-    '<button class="dlg-close" aria-label="Fechar">×</button><div class="dlg-sigilo" style="color:' + cor + '">' + sigiloSvg(e) + '</div><h3>' + esc(r.nome) + '</h3>';
+    '<button class="dlg-close" aria-label="Fechar">×</button>' + (temSigilo(e) ? '<div class="dlg-sigilo" style="color:' + cor + '">' + sigiloSvg(e) + '</div>' : '') + '<h3>' + esc(r.nome) + '</h3>';
   var campos = '';
   Object.keys(CAMPOS_LABEL).forEach(function(k){
     if(r.campos && r.campos[k]) campos += '<div class="campo"><span>' + CAMPOS_LABEL[k] + '</span><b>' + esc(r.campos[k]) + '</b></div>';
